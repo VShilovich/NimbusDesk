@@ -1,0 +1,7 @@
+*
+!pyproject.toml
+!uv.lock
+!nimbus/
+!nimbus/*.py
+!nimbus/*.sql
+!nimbus/*.yaml

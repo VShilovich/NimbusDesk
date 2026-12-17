@@ -1,0 +1,101 @@
+{
+  "case": "eval-02",
+  "steps": [
+    {
+      "operation": "message",
+      "last": true,
+      "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+      "result": {
+        "state": "completed",
+        "request_id": "0ae21ab3-074e-4673-81aa-2f3884c8fb13",
+        "answer": "[deleted_retention v2]\nИсключения: Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.\nДля тарифа Business срок хранения в корзине составляет 90 дней. Поскольку файл удален 80 дней назад, срок еще не истек. Однако, если вы ранее выполняли ручную окончательную очистку корзины, восстановление файла возможно не будет.",
+        "first_ms": 2058.7002509982995,
+        "total_ms": 4288.617293999778
+      },
+      "request": {
+        "request_id": "0ae21ab3-074e-4673-81aa-2f3884c8fb13",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "baseline",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": null,
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "args": {
+              "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?"
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                "score": 0.8005280256900875,
+                "title": "Восстановление удалённых файлов",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "deleted_retention",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "score": 0.7080703551727334,
+                "title": "Версии файлов",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "version_history",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+                "score": 0.6909667459418403,
+                "title": "Экспорт данных",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "export_data",
+                "source_kind": "manual"
+              }
+            ]
+          },
+          {
+            "chars": 3264,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "deleted_retention",
+              "version_history",
+              "export_data"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 881,
+            "event": "model"
+          }
+        ],
+        "started": "2026-12-17T05:52:02.918126+00:00",
+        "duration_ms": 4283.626542999627,
+        "first_text_ms": 2054.6921669993026,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

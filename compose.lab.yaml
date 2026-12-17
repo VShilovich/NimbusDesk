@@ -1,0 +1,26 @@
+services:
+  postgres:
+    ports: !reset []
+    environment:
+      POSTGRES_DB: nimbusdesk_lab
+    volumes: !override
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+  domain:
+    image: nimbusdesk-domain
+    ports: !reset []
+    environment:
+      PGDATABASE: nimbusdesk_lab
+      NIMBUS_LAB: "1"
+    command: uvicorn nimbus.main:app --host 0.0.0.0 --port 8000
+  agent:
+    image: nimbusdesk-agent
+    ports: !reset []
+    environment:
+      PGDATABASE: nimbusdesk_lab
+      NIMBUS_LAB: "1"
+      NIMBUS_MOCK: ${NIMBUS_MOCK:-0}
+    command: uvicorn nimbus.main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./data/cases_eval.jsonl:/app/data/cases_eval.jsonl:ro

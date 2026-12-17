@@ -1,0 +1,192 @@
+{
+  "case": "dev-12",
+  "steps": [
+    {
+      "operation": "remember",
+      "last": false,
+      "result": {
+        "version": 1
+      },
+      "db": {
+        "tickets": [],
+        "messages": 0,
+        "memory": [
+          {
+            "owner": "alice",
+            "key": "client_os",
+            "version": 1,
+            "deleted": false
+          }
+        ],
+        "index": [
+          {
+            "owner": "alice",
+            "key": "client_os",
+            "version": 1
+          }
+        ]
+      }
+    },
+    {
+      "operation": "update_memory",
+      "last": false,
+      "result": {
+        "version": 2
+      },
+      "db": {
+        "tickets": [],
+        "messages": 0,
+        "memory": [
+          {
+            "owner": "alice",
+            "key": "client_os",
+            "version": 2,
+            "deleted": false
+          }
+        ],
+        "index": [
+          {
+            "owner": "alice",
+            "key": "client_os",
+            "version": 2
+          }
+        ]
+      }
+    },
+    {
+      "operation": "message",
+      "last": true,
+      "question": "Для какой ОС я просил инструкции?",
+      "result": {
+        "state": "completed",
+        "request_id": "ffd25044-5b81-4b8f-8828-9e5b7d216ed7",
+        "answer": "Вы просили инструкции для macOS.",
+        "first_ms": 880.9479999999894,
+        "total_ms": 1099.5086669990997
+      },
+      "request": {
+        "request_id": "ffd25044-5b81-4b8f-8828-9e5b7d216ed7",
+        "owner": "alice",
+        "dialog": "s2",
+        "state": "completed",
+        "config": {
+          "code": "e3dccc7de80418edba11ffd2b41dd0b58a854ce7c884e16f4aedf5332878fcd1",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "candidate",
+          "prompt": "13b762f28fa04accf62c12ade5b11e0f7677b4130781f062d1d3baa27619812b",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": "sshalimov04/ru-reranker-edge-150m@aa7d003322b1372533e754d6e24ee85daafffa4f",
+          "settings": "7bf4eaff08f8cd3b0a2ba941e132af305330421d0779b8e2d1401370c8558924",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_access_note"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_upload_note"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_memory_note"
+          },
+          {
+            "args": {
+              "query": "Для какой ОС я просил инструкции?"
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+                "score": 0.7085564981170345,
+                "title": "Работа в Linux",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "linux_client",
+                "source_kind": "manual",
+                "rerank_score": -6.268145561218262
+              },
+              {
+                "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+                "score": 0.7153286764221607,
+                "title": "Данные для диагностики",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "account_security",
+                "source_kind": "manual",
+                "rerank_score": -6.52946662902832
+              },
+              {
+                "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+                "score": 0.6655217409133911,
+                "title": "Единый вход",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "sso",
+                "source_kind": "manual",
+                "rerank_score": -6.660355567932129
+              }
+            ]
+          },
+          {
+            "chars": 3623,
+            "event": "context",
+            "facts": [
+              {
+                "name": "client_os",
+                "value": "macOS"
+              }
+            ],
+            "history": [],
+            "sources": [
+              "linux_client",
+              "account_security",
+              "sso"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 923,
+            "event": "model"
+          }
+        ],
+        "started": "2026-12-17T05:58:26.059653+00:00",
+        "duration_ms": 1094.77708400118,
+        "first_text_ms": 877.1696260009776,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [
+          {
+            "owner": "alice",
+            "key": "client_os",
+            "version": 2,
+            "deleted": false
+          }
+        ],
+        "index": [
+          {
+            "owner": "alice",
+            "key": "client_os",
+            "version": 2
+          }
+        ]
+      }
+    }
+  ]
+}

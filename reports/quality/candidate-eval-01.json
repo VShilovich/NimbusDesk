@@ -1,0 +1,124 @@
+{
+  "case": "eval-01",
+  "steps": [
+    {
+      "operation": "message",
+      "last": true,
+      "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "result": {
+        "state": "completed",
+        "request_id": "eadb6b5e-09c6-4c59-a6a2-849fe00fdd1e",
+        "answer": "[upload_limits v2] Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается.\n\nИсключения: Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.\n\nДля проверки допустимости размера файла 1025 МиБ для вашего тарифа Team необходимо проверить актуальный лимит вашей организации.\n\nНа тарифе Team лимит одного файла составляет 1024 МиБ. Файл размером 1025 МиБ превышает лимит. Загрузить его целиком нельзя. [upload_limits v2]",
+        "first_ms": 6207.946878001167,
+        "total_ms": 10172.831630001383
+      },
+      "request": {
+        "request_id": "eadb6b5e-09c6-4c59-a6a2-849fe00fdd1e",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "candidate",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": "sshalimov04/ru-reranker-edge-150m@aa7d003322b1372533e754d6e24ee85daafffa4f",
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "args": {
+              "query": "Пройдёт ли один файл 1025 МиБ на Team?"
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "score": 0.8237019076169806,
+                "title": "Размер загружаемого файла",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "upload_limits",
+                "source_kind": "manual",
+                "rerank_score": -1.9231059551239014
+              },
+              {
+                "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "score": 0.7576813535068012,
+                "title": "Квота организации",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "storage_quota",
+                "source_kind": "manual",
+                "rerank_score": -5.5723395347595215
+              },
+              {
+                "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "score": 0.7293334329922875,
+                "title": "Версии файлов",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "version_history",
+                "source_kind": "manual",
+                "rerank_score": -5.738312721252441
+              }
+            ]
+          },
+          {
+            "chars": 3744,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "upload_limits",
+              "storage_quota",
+              "version_history"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 948,
+            "event": "model"
+          },
+          {
+            "args": {},
+            "http": 200,
+            "tool": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480.0,
+              "storage_limit_gib": 500.0
+            }
+          },
+          {
+            "args": {
+              "use_account": true
+            },
+            "plan": "Team",
+            "tool": "check_file_size",
+            "result": "На тарифе Team лимит одного файла составляет 1024 МиБ. Файл размером 1025 МиБ превышает лимит. Загрузить его целиком нельзя. [upload_limits v2]"
+          }
+        ],
+        "started": "2026-12-17T05:53:29.379305+00:00",
+        "duration_ms": 10167.213504999381,
+        "first_text_ms": 6202.529210999273,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

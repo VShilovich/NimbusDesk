@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+.uv-cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.models/
+*.gguf

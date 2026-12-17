@@ -1,0 +1,93 @@
+name: nimbusdesk
+
+x-db: &db
+  PGHOST: postgres
+  PGPORT: "5432"
+  PGDATABASE: nimbusdesk
+  NIMBUS_TOKENS: ${NIMBUS_TOKENS:?Run make env}
+  NIMBUS_SERVICE_KEY: ${NIMBUS_SERVICE_KEY:?Run make env}
+
+x-api: &api
+  command: >-
+    uvicorn nimbus.main:app --host 0.0.0.0 --port 8000
+    --reload --reload-dir /app/nimbus
+  depends_on:
+    postgres:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
+    interval: 10s
+    timeout: 7s
+    retries: 6
+    start_period: 10s
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: nimbusdesk
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make env}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:?Run make env}
+      DOMAIN_DB_PASSWORD: ${DOMAIN_DB_PASSWORD:?Run make env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$AGENT_DB_PASSWORD"
+          psql -h 127.0.0.1 -U nimbus_agent -d "$$POSTGRES_DB" -Atqc
+          "SELECT vector_dims('[1,2]'::vector)" | grep -qx 2
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+
+  domain:
+    <<: *api
+    build:
+      context: .
+      args:
+        GROUP: api
+    environment:
+      <<: *db
+      SERVICE_NAME: domain
+      PGUSER: nimbus_domain
+      PGPASSWORD: ${DOMAIN_DB_PASSWORD:?Run make env}
+    volumes:
+      - ./nimbus:/app/nimbus:ro
+      - ./data/service_state.json:/app/data/service_state.json:ro
+    ports:
+      - "127.0.0.1:${DOMAIN_PORT:-8002}:8000"
+
+  agent:
+    <<: *api
+    build:
+      context: .
+      args:
+        GROUP: agent
+    environment:
+      <<: *db
+      SERVICE_NAME: agent
+      NIMBUS_CONFIG: ${NIMBUS_CONFIG:-candidate}
+      PGUSER: nimbus_agent
+      PGPASSWORD: ${AGENT_DB_PASSWORD:?Run make env}
+      DOMAIN_URL: http://domain:8000
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:8080/v1}
+      LLM_MODEL: ${LLM_MODEL:-Qwen3.5-4B}
+      LLM_API_KEY: ${LLM_API_KEY:-local}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+    volumes:
+      - ./nimbus:/app/nimbus:ro
+      - ./tools:/app/tools:ro
+      - ./data/knowledge.jsonl:/app/data/knowledge.jsonl:ro
+      - ./data/cases_dev.jsonl:/app/data/cases_dev.jsonl:ro
+    ports:
+      - "127.0.0.1:${AGENT_PORT:-8001}:8000"
+
+volumes:
+  pgdata:

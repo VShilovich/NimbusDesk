@@ -1,0 +1,150 @@
+{
+  "case": "dev-08",
+  "steps": [
+    {
+      "operation": "message",
+      "last": true,
+      "question": "Есть ли сейчас проблема с загрузкой у нас?",
+      "result": {
+        "state": "completed",
+        "request_id": "8f421af8-4437-458d-9d0d-b0ed9fe5de19",
+        "answer": "[service_incidents v1]\nТекущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.\n\nУ вас в регионе eu зафиксирована частичная деградация сервиса загрузки (status: degraded). Инцидент № INC-17.\nСейчас время загрузки увеличено, но данные не теряются. Повторные загрузки можно отложить.",
+        "first_ms": 9839.57904700037,
+        "total_ms": 13658.452465000664
+      },
+      "request": {
+        "request_id": "8f421af8-4437-458d-9d0d-b0ed9fe5de19",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "b56c4a9c49ae3f7dda641bc1d416d9d9b5a70d5f67beae4f0cb9d74eb155e8f5",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "candidate",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": "sshalimov04/ru-reranker-edge-150m@aa7d003322b1372533e754d6e24ee85daafffa4f",
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_upload_note"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_access_note"
+          },
+          {
+            "args": {
+              "query": "Есть ли сейчас проблема с загрузкой у нас?"
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+                "score": 0.712507669255826,
+                "title": "Проверка аварий",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "service_incidents",
+                "source_kind": "manual",
+                "rerank_score": -5.5950446128845215
+              },
+              {
+                "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "score": 0.6946807271622794,
+                "title": "Квота организации",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "storage_quota",
+                "source_kind": "manual",
+                "rerank_score": -6.148886203765869
+              },
+              {
+                "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "score": 0.6636712150181835,
+                "title": "Размер загружаемого файла",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "upload_limits",
+                "source_kind": "manual",
+                "rerank_score": -6.6156158447265625
+              }
+            ]
+          },
+          {
+            "chars": 3539,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "service_incidents",
+              "storage_quota",
+              "upload_limits"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 1076,
+            "event": "model"
+          },
+          {
+            "args": {},
+            "http": 200,
+            "tool": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480.0,
+              "storage_limit_gib": 500.0
+            }
+          },
+          {
+            "step": 2,
+            "chars": 1181,
+            "event": "model"
+          },
+          {
+            "args": {
+              "service_id": "upload"
+            },
+            "http": 200,
+            "tool": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          },
+          {
+            "step": 3,
+            "chars": 1348,
+            "event": "model"
+          }
+        ],
+        "started": "2026-12-17T05:49:50.557080+00:00",
+        "duration_ms": 13639.333465000163,
+        "first_text_ms": 9821.067378999942
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

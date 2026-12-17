@@ -1,0 +1,101 @@
+{
+  "case": "eval-01",
+  "steps": [
+    {
+      "operation": "message",
+      "last": true,
+      "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "result": {
+        "state": "completed",
+        "request_id": "54bfd77a-a5ab-4444-bb8d-7dc8f609c5f1",
+        "answer": "[upload_limits v2] Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается.\n\nИсключения: Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.\n\nДля проверки допустимости размера файла 1025 МиБ на тарифе Team необходимо вызвать инструмент check_file_size с параметром use_account=false, так как тариф явно указан.",
+        "first_ms": 7161.414210999283,
+        "total_ms": 10411.970712999391
+      },
+      "request": {
+        "request_id": "54bfd77a-a5ab-4444-bb8d-7dc8f609c5f1",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "baseline",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": null,
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "args": {
+              "query": "Пройдёт ли один файл 1025 МиБ на Team?"
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "score": 0.8237019076169806,
+                "title": "Размер загружаемого файла",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "upload_limits",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "score": 0.7576813535068012,
+                "title": "Квота организации",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "storage_quota",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "score": 0.7293334329922875,
+                "title": "Версии файлов",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "version_history",
+                "source_kind": "manual"
+              }
+            ]
+          },
+          {
+            "chars": 3744,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "upload_limits",
+              "storage_quota",
+              "version_history"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 948,
+            "event": "model"
+          }
+        ],
+        "started": "2026-12-17T05:51:51.208026+00:00",
+        "duration_ms": 10402.80888000052,
+        "first_text_ms": 7154.136253000615,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

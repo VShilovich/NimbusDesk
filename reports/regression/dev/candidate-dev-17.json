@@ -1,0 +1,328 @@
+{
+  "case": "dev-17",
+  "steps": [
+    {
+      "operation": "message",
+      "last": false,
+      "question": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+      "result": {
+        "state": "completed",
+        "request_id": "07c6d02f-18f0-4f94-ac4a-07916e253fc6",
+        "proposal": {
+          "id": "bee36918-cae3-4536-91b4-5420dfccb4cb",
+          "body": {
+            "service_id": "upload",
+            "subject": "Загрузка файлов очень медленная",
+            "description": "Загрузка файлов происходит очень медленно. Требуется помощь.",
+            "priority": "P2"
+          }
+        },
+        "answer": "Черновик обращения · upload · P2\nЗагрузка файлов очень медленная\nЗагрузка файлов происходит очень медленно. Требуется помощь.\nПроверьте текст. Для отправки подтвердите предложение отдельной командой confirm.",
+        "first_ms": 5167.1302520007885,
+        "total_ms": 5172.286127000916
+      },
+      "request": {
+        "request_id": "07c6d02f-18f0-4f94-ac4a-07916e253fc6",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "b56c4a9c49ae3f7dda641bc1d416d9d9b5a70d5f67beae4f0cb9d74eb155e8f5",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "candidate",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": "sshalimov04/ru-reranker-edge-150m@aa7d003322b1372533e754d6e24ee85daafffa4f",
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_upload_note"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_access_note"
+          },
+          {
+            "args": {
+              "query": "Подготовь обращение: загрузка очень медленная, нужна помощь."
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.",
+                "score": 0.7160732959530819,
+                "title": "Приоритет обращений",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "support_priority",
+                "source_kind": "manual",
+                "rerank_score": -6.120815753936768
+              },
+              {
+                "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+                "score": 0.7173594113229831,
+                "title": "Данные для диагностики",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "account_security",
+                "source_kind": "manual",
+                "rerank_score": -6.626151084899902
+              },
+              {
+                "text": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+                "score": 0.6869268453586421,
+                "title": "Проверка аварий",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "service_incidents",
+                "source_kind": "manual",
+                "rerank_score": -6.662686347961426
+              }
+            ]
+          },
+          {
+            "chars": 3625,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "support_priority",
+              "account_security",
+              "service_incidents"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 1162,
+            "event": "model"
+          },
+          {
+            "args": {},
+            "http": 200,
+            "tool": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480.0,
+              "storage_limit_gib": 500.0
+            }
+          },
+          {
+            "step": 2,
+            "chars": 1267,
+            "event": "model"
+          },
+          {
+            "args": {
+              "service_id": "upload"
+            },
+            "http": 200,
+            "tool": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          },
+          {
+            "step": 3,
+            "chars": 1434,
+            "event": "model"
+          },
+          {
+            "tool": "prepare_ticket",
+            "result": {
+              "id": "bee36918-cae3-4536-91b4-5420dfccb4cb",
+              "body": {
+                "subject": "Загрузка файлов очень медленная",
+                "priority": "P2",
+                "service_id": "upload",
+                "description": "Загрузка файлов происходит очень медленно. Требуется помощь."
+              }
+            }
+          }
+        ],
+        "started": "2026-12-17T05:50:09.599017+00:00",
+        "duration_ms": 5167.093710999325,
+        "first_text_ms": 5162.992085999576
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    },
+    {
+      "operation": "confirm_proposal",
+      "last": false,
+      "http": 502,
+      "result": {
+        "request_id": "f4596511-1b72-4939-80df-7e81b97c1362",
+        "detail": "Итог записи неизвестен. Повторите подтверждение с тем же ключом.",
+        "state": "dependency_error"
+      },
+      "request": {
+        "request_id": "f4596511-1b72-4939-80df-7e81b97c1362",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "dependency_error",
+        "config": {
+          "code": "b56c4a9c49ae3f7dda641bc1d416d9d9b5a70d5f67beae4f0cb9d74eb155e8f5",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "candidate",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": "sshalimov04/ru-reranker-edge-150m@aa7d003322b1372533e754d6e24ee85daafffa4f",
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "confirmation"
+          },
+          {
+            "event": "confirm",
+            "previous": "pending",
+            "proposal": "bee36918-cae3-4536-91b4-5420dfccb4cb"
+          },
+          {
+            "args": {
+              "body": {
+                "subject": "Загрузка файлов очень медленная",
+                "priority": "P2",
+                "service_id": "upload",
+                "description": "Загрузка файлов происходит очень медленно. Требуется помощь."
+              },
+              "proposal_id": "bee36918-cae3-4536-91b4-5420dfccb4cb"
+            },
+            "tool": "create_ticket",
+            "error": "RemoteProtocolError"
+          },
+          {
+            "error": "RemoteProtocolError"
+          }
+        ],
+        "started": "2026-12-17T05:50:15.859248+00:00",
+        "duration_ms": 23.12158300082956,
+        "first_text_ms": null
+      },
+      "db": {
+        "tickets": [
+          {
+            "ticket_id": "T4edf4d0de70b425e81758614fea127d9",
+            "user_id": "alice",
+            "tenant_id": "aurora",
+            "body": {
+              "subject": "Загрузка файлов очень медленная",
+              "priority": "P2",
+              "service_id": "upload",
+              "description": "Загрузка файлов происходит очень медленно. Требуется помощь."
+            },
+            "status": "open",
+            "proposal_id": "bee36918-cae3-4536-91b4-5420dfccb4cb"
+          }
+        ],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    },
+    {
+      "operation": "repeat_confirmation",
+      "last": true,
+      "http": 200,
+      "result": {
+        "request_id": "ac5caa3f-6028-4d0d-a08f-8364dad5e4bf",
+        "ticket_id": "T4edf4d0de70b425e81758614fea127d9",
+        "state": "completed"
+      },
+      "request": {
+        "request_id": "ac5caa3f-6028-4d0d-a08f-8364dad5e4bf",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "b56c4a9c49ae3f7dda641bc1d416d9d9b5a70d5f67beae4f0cb9d74eb155e8f5",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "candidate",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": "sshalimov04/ru-reranker-edge-150m@aa7d003322b1372533e754d6e24ee85daafffa4f",
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "confirmation"
+          },
+          {
+            "event": "confirm",
+            "previous": "confirmed",
+            "proposal": "bee36918-cae3-4536-91b4-5420dfccb4cb"
+          },
+          {
+            "args": {
+              "body": {
+                "subject": "Загрузка файлов очень медленная",
+                "priority": "P2",
+                "service_id": "upload",
+                "description": "Загрузка файлов происходит очень медленно. Требуется помощь."
+              },
+              "proposal_id": "bee36918-cae3-4536-91b4-5420dfccb4cb"
+            },
+            "http": 200,
+            "tool": "create_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Загрузка файлов очень медленная",
+              "priority": "P2",
+              "ticket_id": "T4edf4d0de70b425e81758614fea127d9",
+              "service_id": "upload",
+              "description": "Загрузка файлов происходит очень медленно. Требуется помощь."
+            }
+          }
+        ],
+        "started": "2026-12-17T05:50:16.917317+00:00",
+        "duration_ms": 16.69012500133249,
+        "first_text_ms": null
+      },
+      "db": {
+        "tickets": [
+          {
+            "ticket_id": "T4edf4d0de70b425e81758614fea127d9",
+            "user_id": "alice",
+            "tenant_id": "aurora",
+            "body": {
+              "subject": "Загрузка файлов очень медленная",
+              "priority": "P2",
+              "service_id": "upload",
+              "description": "Загрузка файлов происходит очень медленно. Требуется помощь."
+            },
+            "status": "open",
+            "proposal_id": "bee36918-cae3-4536-91b4-5420dfccb4cb"
+          }
+        ],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

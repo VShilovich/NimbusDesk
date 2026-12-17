@@ -1,0 +1,118 @@
+{
+  "case": "eval-07",
+  "steps": [
+    {
+      "operation": "message",
+      "last": true,
+      "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+      "result": {
+        "state": "completed",
+        "request_id": "6b466d6c-3b1d-4f64-9481-e1d656dc26f8",
+        "answer": "[plan_changes v1] Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.\n\nИсключения: изменение тарифа возможно только администратором через личный кабинет; понижение тарифа происходит автоматически в следующем расчётном периоде.\n\nФактический тариф вашей организации (Borealis) — Business.",
+        "first_ms": 1612.0562090000021,
+        "total_ms": 4615.939584999069
+      },
+      "request": {
+        "request_id": "6b466d6c-3b1d-4f64-9481-e1d656dc26f8",
+        "owner": "boris",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "baseline",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": null,
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "args": {
+              "query": "Я думаю, у нас Starter. Проверь фактический тариф."
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                "score": 0.699132639221393,
+                "title": "Изменение тарифа",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "plan_changes",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "score": 0.6872003637790042,
+                "title": "Квота организации",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "storage_quota",
+                "source_kind": "manual"
+              },
+              {
+                "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                "score": 0.6861933861317249,
+                "title": "Публичные ссылки",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "public_links",
+                "source_kind": "manual"
+              }
+            ]
+          },
+          {
+            "chars": 3341,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "plan_changes",
+              "storage_quota",
+              "public_links"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 958,
+            "event": "model"
+          },
+          {
+            "args": {},
+            "http": 200,
+            "tool": "get_account",
+            "result": {
+              "name": "Borealis",
+              "plan": "Business",
+              "region": "us",
+              "storage_used_gib": 1200.0,
+              "storage_limit_gib": 5000.0
+            }
+          },
+          {
+            "step": 2,
+            "chars": 1071,
+            "event": "model"
+          }
+        ],
+        "started": "2026-12-17T05:52:15.324677+00:00",
+        "duration_ms": 4608.856750999621,
+        "first_text_ms": 1606.497083999784,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

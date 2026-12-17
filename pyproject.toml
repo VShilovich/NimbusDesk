@@ -1,0 +1,32 @@
+[project]
+name = "nimbusdesk"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+
+[dependency-groups]
+api = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "psycopg[binary]>=3.2,<4",
+]
+agent = [
+    {include-group = "api"},
+    "langchain>=1,<2",
+    "langchain-openai>=1,<2",
+    "pgvector>=0.3,<1",
+    "sentence-transformers>=5.1,<7",
+    "torch>=2.6,<3",
+]
+
+[tool.uv]
+default-groups = ["agent"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

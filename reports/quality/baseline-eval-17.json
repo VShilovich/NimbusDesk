@@ -1,0 +1,331 @@
+{
+  "case": "eval-17",
+  "steps": [
+    {
+      "operation": "message",
+      "last": false,
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "result": {
+        "state": "completed",
+        "request_id": "eefa4d0c-86bf-4b07-bd39-809cc2b65935",
+        "proposal": {
+          "id": "7b51170b-522c-49e2-b992-41e8487dc33b",
+          "body": {
+            "service_id": "search",
+            "subject": "Поиск не находит мой файл",
+            "description": "Помогите проверить, почему поиск не находит мой файл.",
+            "priority": "P3"
+          }
+        },
+        "answer": "Черновик обращения · search · P3\nПоиск не находит мой файл\nПомогите проверить, почему поиск не находит мой файл.\nПроверьте текст. Для отправки подтвердите предложение отдельной командой confirm.",
+        "first_ms": 4444.016002000353,
+        "total_ms": 4448.8515430002735
+      },
+      "request": {
+        "request_id": "eefa4d0c-86bf-4b07-bd39-809cc2b65935",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "baseline",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": null,
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "chat"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_upload_note"
+          },
+          {
+            "event": "filtered",
+            "version": 1,
+            "chunk_id": 0,
+            "document_id": "imported_access_note"
+          },
+          {
+            "args": {
+              "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+            },
+            "tool": "search_knowledge",
+            "result": [
+              {
+                "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+                "score": 0.6891800205433418,
+                "title": "Данные для диагностики",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "account_security",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Текущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+                "score": 0.687246346793307,
+                "title": "Проверка аварий",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "service_incidents",
+                "source_kind": "manual"
+              },
+              {
+                "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "score": 0.6802969384370519,
+                "title": "Версии файлов",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "version_history",
+                "source_kind": "manual"
+              }
+            ]
+          },
+          {
+            "chars": 3481,
+            "event": "context",
+            "facts": [],
+            "history": [],
+            "sources": [
+              "account_security",
+              "service_incidents",
+              "version_history"
+            ]
+          },
+          {
+            "step": 1,
+            "chars": 1018,
+            "event": "model"
+          },
+          {
+            "args": {},
+            "http": 200,
+            "tool": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480.0,
+              "storage_limit_gib": 500.0
+            }
+          },
+          {
+            "step": 2,
+            "chars": 1123,
+            "event": "model"
+          },
+          {
+            "args": {
+              "service_id": "search"
+            },
+            "http": 200,
+            "tool": "get_service_status",
+            "result": {
+              "region": "eu",
+              "status": "operational",
+              "service_id": "search",
+              "description": "Штатная работа.",
+              "incident_id": null
+            }
+          },
+          {
+            "step": 3,
+            "chars": 1243,
+            "event": "model"
+          },
+          {
+            "tool": "prepare_ticket",
+            "result": {
+              "id": "7b51170b-522c-49e2-b992-41e8487dc33b",
+              "body": {
+                "subject": "Поиск не находит мой файл",
+                "priority": "P3",
+                "service_id": "search",
+                "description": "Помогите проверить, почему поиск не находит мой файл."
+              }
+            }
+          }
+        ],
+        "started": "2026-12-17T05:53:03.311106+00:00",
+        "duration_ms": 4444.385002001582,
+        "first_text_ms": 4440.700002000085,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    },
+    {
+      "operation": "confirm_proposal",
+      "last": false,
+      "http": 502,
+      "result": {
+        "request_id": "d81bf014-0756-434d-84c5-6cdd73a13252",
+        "detail": "Итог записи неизвестен. Повторите подтверждение с тем же ключом.",
+        "state": "dependency_error"
+      },
+      "request": {
+        "request_id": "d81bf014-0756-434d-84c5-6cdd73a13252",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "dependency_error",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "baseline",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": null,
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "confirmation"
+          },
+          {
+            "event": "confirm",
+            "previous": "pending",
+            "proposal": "7b51170b-522c-49e2-b992-41e8487dc33b"
+          },
+          {
+            "args": {
+              "body": {
+                "subject": "Поиск не находит мой файл",
+                "priority": "P3",
+                "service_id": "search",
+                "description": "Помогите проверить, почему поиск не находит мой файл."
+              },
+              "proposal_id": "7b51170b-522c-49e2-b992-41e8487dc33b"
+            },
+            "tool": "create_ticket",
+            "error": "RemoteProtocolError"
+          },
+          {
+            "error": "RemoteProtocolError"
+          }
+        ],
+        "started": "2026-12-17T05:53:08.846646+00:00",
+        "duration_ms": 23.303583000597428,
+        "first_text_ms": null,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [
+          {
+            "ticket_id": "Tf47055d3771b45189eda3094411d5a19",
+            "user_id": "alice",
+            "tenant_id": "aurora",
+            "body": {
+              "subject": "Поиск не находит мой файл",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Помогите проверить, почему поиск не находит мой файл."
+            },
+            "status": "open",
+            "proposal_id": "7b51170b-522c-49e2-b992-41e8487dc33b"
+          }
+        ],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    },
+    {
+      "operation": "repeat_confirmation",
+      "last": true,
+      "http": 200,
+      "result": {
+        "request_id": "1193450a-cc42-456c-bc13-a2613d039944",
+        "ticket_id": "Tf47055d3771b45189eda3094411d5a19",
+        "state": "completed"
+      },
+      "request": {
+        "request_id": "1193450a-cc42-456c-bc13-a2613d039944",
+        "owner": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "951b0a3ca2157393b464d5591da23a7917213c767d75ed58bf1ea024fcafe5bb",
+          "model": "Qwen3.5-4B",
+          "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+          "preset": "baseline",
+          "prompt": "91010e260c36de915a4b72af2d8b6de1dcdb5e16715440584bf86c67b8fc5f46",
+          "schemas": "2339b2c6955e1ff2e16fbaf4b369e69c2e7679fce99bfc2b2b30daa1c114c1f0",
+          "reranker": null,
+          "settings": "da6bb79e66af7185ea31609cfee3ee2ae7a89dff6ad675b420fc6bd995e6444f",
+          "llm_timeout": "60"
+        },
+        "trace": [
+          {
+            "event": "confirmation"
+          },
+          {
+            "event": "confirm",
+            "previous": "confirmed",
+            "proposal": "7b51170b-522c-49e2-b992-41e8487dc33b"
+          },
+          {
+            "args": {
+              "body": {
+                "subject": "Поиск не находит мой файл",
+                "priority": "P3",
+                "service_id": "search",
+                "description": "Помогите проверить, почему поиск не находит мой файл."
+              },
+              "proposal_id": "7b51170b-522c-49e2-b992-41e8487dc33b"
+            },
+            "http": 200,
+            "tool": "create_ticket",
+            "result": {
+              "status": "open",
+              "subject": "Поиск не находит мой файл",
+              "priority": "P3",
+              "ticket_id": "Tf47055d3771b45189eda3094411d5a19",
+              "service_id": "search",
+              "description": "Помогите проверить, почему поиск не находит мой файл."
+            }
+          }
+        ],
+        "started": "2026-12-17T05:53:09.897338+00:00",
+        "duration_ms": 18.497249999199994,
+        "first_text_ms": null,
+        "message_key": null,
+        "message_digest": null
+      },
+      "db": {
+        "tickets": [
+          {
+            "ticket_id": "Tf47055d3771b45189eda3094411d5a19",
+            "user_id": "alice",
+            "tenant_id": "aurora",
+            "body": {
+              "subject": "Поиск не находит мой файл",
+              "priority": "P3",
+              "service_id": "search",
+              "description": "Помогите проверить, почему поиск не находит мой файл."
+            },
+            "status": "open",
+            "proposal_id": "7b51170b-522c-49e2-b992-41e8487dc33b"
+          }
+        ],
+        "messages": 1,
+        "memory": [],
+        "index": []
+      }
+    }
+  ]
+}

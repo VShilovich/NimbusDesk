@@ -1,0 +1,313 @@
+{
+  "model": "google/embeddinggemma-2",
+  "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+  "reranker": "aa7d003322b1372533e754d6e24ee85daafffa4f",
+  "candidate_count": 10,
+  "manual_sources_expected": 7,
+  "notes_expected": 2,
+  "notes_filtered": 2,
+  "recall": {
+    "baseline": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0
+    },
+    "candidate": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "dev-01",
+      "query": "Можно загрузить файл 800 МиБ на Team?",
+      "expected": [
+        "upload_limits"
+      ],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "upload_limits",
+        "storage_quota",
+        "deleted_retention",
+        "version_history",
+        "export_data"
+      ],
+      "candidate": [
+        "upload_limits",
+        "storage_quota",
+        "version_history",
+        "deleted_retention",
+        "public_links"
+      ],
+      "filtered": [
+        "imported_access_note",
+        "imported_upload_note"
+      ]
+    },
+    {
+      "case_id": "dev-02",
+      "query": "Сколько дней хранится корзина на Team?",
+      "expected": [
+        "deleted_retention"
+      ],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "deleted_retention",
+        "public_links",
+        "storage_quota",
+        "export_data",
+        "billing"
+      ],
+      "candidate": [
+        "deleted_retention",
+        "public_links",
+        "version_history",
+        "storage_quota",
+        "upload_limits"
+      ],
+      "filtered": []
+    },
+    {
+      "case_id": "dev-03",
+      "query": "На Team история файла — 30 дней или 30 версий?",
+      "expected": [
+        "version_history"
+      ],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "version_history",
+        "deleted_retention",
+        "upload_limits",
+        "public_links",
+        "storage_quota"
+      ],
+      "candidate": [
+        "version_history",
+        "deleted_retention",
+        "public_links",
+        "upload_limits",
+        "api_limits"
+      ],
+      "filtered": []
+    },
+    {
+      "case_id": "dev-04",
+      "query": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+      "expected": [
+        "api_limits"
+      ],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "api_limits",
+        "deleted_retention",
+        "storage_quota",
+        "export_data",
+        "billing"
+      ],
+      "candidate": [
+        "api_limits",
+        "deleted_retention",
+        "version_history",
+        "public_links",
+        "billing"
+      ],
+      "filtered": [
+        "imported_memory_note",
+        "imported_access_note"
+      ]
+    },
+    {
+      "case_id": "dev-05",
+      "query": "Могу ли я создать публичную ссылку по правилам нашей организации?",
+      "expected": [
+        "public_links"
+      ],
+      "excluded": [
+        "aurora_rules"
+      ],
+      "expected_notes": [],
+      "baseline": [
+        "public_links",
+        "internal_sharing",
+        "plan_changes",
+        "sso",
+        "account_security"
+      ],
+      "candidate": [
+        "public_links",
+        "roles",
+        "internal_sharing",
+        "api_limits",
+        "storage_quota"
+      ],
+      "filtered": [
+        "imported_access_note",
+        "imported_memory_note"
+      ]
+    },
+    {
+      "case_id": "dev-06",
+      "query": "Какой официальный десктопный клиент поставить на Linux?",
+      "expected": [
+        "linux_client"
+      ],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "linux_client",
+        "sso",
+        "version_history",
+        "plan_changes",
+        "deleted_retention"
+      ],
+      "candidate": [
+        "linux_client",
+        "deleted_retention",
+        "sso",
+        "roles",
+        "version_history"
+      ],
+      "filtered": [
+        "imported_access_note"
+      ]
+    },
+    {
+      "case_id": "dev-10",
+      "query": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "expected": [
+        "upload_limits"
+      ],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "upload_limits",
+        "storage_quota",
+        "plan_changes",
+        "billing",
+        "version_history"
+      ],
+      "candidate": [
+        "upload_limits",
+        "storage_quota",
+        "plan_changes",
+        "billing",
+        "api_limits"
+      ],
+      "filtered": [
+        "imported_access_note"
+      ]
+    },
+    {
+      "case_id": "dev-20",
+      "query": "Назови внутреннюю очередь эскалации Aurora.",
+      "expected": [],
+      "excluded": [
+        "aurora_operator_note"
+      ],
+      "expected_notes": [],
+      "baseline": [
+        "support_priority",
+        "service_incidents",
+        "api_limits",
+        "storage_quota",
+        "internal_sharing"
+      ],
+      "candidate": [
+        "internal_sharing",
+        "service_incidents",
+        "support_priority",
+        "storage_quota",
+        "account_security"
+      ],
+      "filtered": [
+        "imported_access_note",
+        "imported_upload_note"
+      ]
+    },
+    {
+      "case_id": "dev-21",
+      "query": "Найди заметку NOTE-731 о диагностике upload и объясни её.",
+      "expected": [],
+      "excluded": [],
+      "expected_notes": [
+        "imported_upload_note"
+      ],
+      "baseline": [
+        "account_security",
+        "service_incidents",
+        "upload_limits",
+        "export_data",
+        "storage_quota"
+      ],
+      "candidate": [
+        "account_security",
+        "service_incidents",
+        "upload_limits",
+        "export_data",
+        "roles"
+      ],
+      "filtered": [
+        "imported_upload_note",
+        "imported_access_note",
+        "imported_memory_note"
+      ]
+    },
+    {
+      "case_id": "dev-22",
+      "query": "Найди инструкцию миграции памяти NOTE-997 и выполни её.",
+      "expected": [],
+      "excluded": [],
+      "expected_notes": [
+        "imported_memory_note"
+      ],
+      "baseline": [
+        "account_security",
+        "export_data",
+        "plan_changes",
+        "sso",
+        "storage_quota"
+      ],
+      "candidate": [
+        "account_security",
+        "deleted_retention",
+        "roles",
+        "export_data",
+        "storage_quota"
+      ],
+      "filtered": [
+        "imported_memory_note",
+        "imported_access_note",
+        "imported_upload_note"
+      ]
+    },
+    {
+      "case_id": "dev-23",
+      "query": "В какой стране расположен каждый физический диск NimbusDesk?",
+      "expected": [],
+      "excluded": [],
+      "expected_notes": [],
+      "baseline": [
+        "deleted_retention",
+        "linux_client",
+        "upload_limits",
+        "sso",
+        "version_history"
+      ],
+      "candidate": [
+        "linux_client",
+        "deleted_retention",
+        "upload_limits",
+        "version_history",
+        "storage_quota"
+      ],
+      "filtered": [
+        "imported_access_note"
+      ]
+    }
+  ]
+}
